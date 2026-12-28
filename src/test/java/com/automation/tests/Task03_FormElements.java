@@ -18,6 +18,7 @@ public class Task03_FormElements
 {
 	private static final String CHECKBOX_URL = "https://the-internet.herokuapp.com/checkboxes";
 	private static final String DROPDOWN_URL = "https://the-internet.herokuapp.com/dropdown";
+	private static final String RADIO_URL = "https://testautomationpractice.blogspot.com/";
 
 	private WebDriver driver;
 
@@ -51,6 +52,19 @@ public class Task03_FormElements
 		String selected = dropdown.getFirstSelectedOption().getText();
 		Assert.assertEquals(selected, "Option 2");
 	}
+	
+	@Test
+	public void radioButtonTest() 
+	{
+		driver.get(RADIO_URL);
+		WebElement maleRadioButton = driver.findElement(By.id("male"));
+		WebElement femaleRadioButton = driver.findElement(By.id("female"));
+		maleRadioButton.click();
+		Assert.assertTrue(maleRadioButton.isSelected(),"Male should be selected");
+		femaleRadioButton.click();
+		Assert.assertTrue(femaleRadioButton.isSelected(),"Female should be selected");
+		Assert.assertFalse( maleRadioButton.isSelected(),"Male should not be selected");
+		}
 
 	@AfterMethod
 	public void tearDown() {
